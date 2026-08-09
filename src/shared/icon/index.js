@@ -1,9 +1,9 @@
-import telegram from './telegram.svg'
-import whatsapp from './whatsapp.svg'
-import youtube from './youtube.svg'
+import Telegram from './telegram.svg?react'
+import Whatsapp from './whatsapp.svg?react'
+import Youtube from './youtube.svg?react'
 
 export const IconMap = {
-    telegram,
-    whatsapp,
-    youtube,
+    telegram: Telegram,
+    whatsapp: Whatsapp,
+    youtube: Youtube,
 }

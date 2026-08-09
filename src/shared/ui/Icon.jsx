@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 import { IconMap } from '../icon'
 
-const IconComponent = styled.img`
+const IconComponentWrapper = styled.span`
     color: ${props => (props.$color ? props.$color : '#000000')};
 
     &:hover {
@@ -10,7 +10,12 @@ const IconComponent = styled.img`
 `
 
 export default function Icon({ name, color, width = 38, height = 38 }) {
-    const iconName = IconMap[name]
+    console.log(IconMap[name])
+    const Icon = IconMap[name]
 
-    return <IconComponent src={iconName} color={color} width={width} height={height} />
+    return (
+        <IconComponentWrapper $color={color}>
+            <Icon width={width} height={height} />
+        </IconComponentWrapper>
+    )
 }
