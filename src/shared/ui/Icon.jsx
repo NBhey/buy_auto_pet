@@ -3,6 +3,7 @@ import { IconMap } from '../icon'
 
 const IconComponentWrapper = styled.span`
     color: ${props => (props.$color ? props.$color : '#000000')};
+    cursor: pointer;
 
     &:hover {
         color: #f50e30;
@@ -10,7 +11,6 @@ const IconComponentWrapper = styled.span`
 `
 
 export default function Icon({ name, color, width = 38, height = 38 }) {
-    console.log(IconMap[name])
     const Icon = IconMap[name]
 
     return (
