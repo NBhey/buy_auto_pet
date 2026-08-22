@@ -7,14 +7,13 @@ import Icon from '../shared/ui/Icon'
 import { useState } from 'react'
 
 const Header = styled.header`
-    position: relative;
     display: flex;
-    justify-content: space-evenly;
+    justify-content: space-between;
 
-    align-items: center;
+    column-gap: 22px;
 
-    @media (max-width: 960px) {
-        justify-content: space-between;
+    @media (max-width: 1220px) {
+        padding: 0 10px;
     }
 `
 
@@ -30,7 +29,11 @@ const Logo = styled.img`
 
 const NavigationBoard = styled.nav`
     display: flex;
-    gap: 99px;
+    gap: 48px;
+
+    @media (max-width: 960px) {
+        gap: 33px;
+    }
 
     @media (max-width: 960px) {
         gap: 33px;
@@ -42,6 +45,7 @@ const NavigationPageItems = styled.ul`
     display: flex;
     gap: 40px;
     align-items: center;
+
     list-style-type: none;
 
     @media (max-width: 900px) {
@@ -75,6 +79,7 @@ const navContactItemsPhones = ['+7835267-52-52', '+7927997-12-42']
 const NavigationContactPhones = styled.address`
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 4px;
 
     @media (max-width: 960px) {
@@ -137,10 +142,9 @@ const MobileMenu = () => {
 export default function HeaderAndBuyCar() {
     return (
         <Container $pt={28}>
-            <div style={{ display: 'flex', columnGap: '22px', justifyContent: 'space-between' }}>
-                <Header>
-                    <Logo src={AutoPic} />
-                </Header>
+            <Header>
+                <Logo src={AutoPic} />
+
                 <NavigationBoard>
                     <NavigationPageItems>
                         {navPageItems.map((item, index) => (
@@ -171,9 +175,10 @@ export default function HeaderAndBuyCar() {
                             ))}
                         </NavigationContactPhones>
                     </NavigationContacts>
+
+                    <MobileMenu />
                 </NavigationBoard>
-                <MobileMenu />
-            </div>
+            </Header>
 
             <section style={{ display: 'flex', flexDirection: 'column' }}>
                 <div>
