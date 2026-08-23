@@ -6,7 +6,7 @@ const Container = styled.div`
     padding-top: ${props => (props.$pt ? props.$pt + 'px' : 0)};
     background-color: ${props => (props.$bgc ? props.$bgc : 'none')};
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
         padding-top: 8px;
     }
 `
