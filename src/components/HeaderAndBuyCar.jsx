@@ -21,7 +21,7 @@ const Logo = styled.img`
     width: 60px;
     height: 60px;
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
         height: 48px;
         width: 48px;
     }
@@ -43,12 +43,13 @@ const navPageItems = ['О нас', 'Услуги', 'Как купить', 'Пр�
 
 const NavigationPageItems = styled.ul`
     display: flex;
-    gap: 40px;
+    flex-direction: ${props => (props.$flexDirection ? props.$flexDirection : 'row')};
+    gap: ${props => (props.$gap ? props.$gap : '40px')};
     align-items: center;
 
     list-style-type: none;
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
         display: none;
     }
 `
@@ -96,30 +97,37 @@ const BurgerBtn = styled.button`
     }
 `
 
-const fullWidth = keyframes`
-    0% {
-        left: 0;
-        width: 0
-    }
+const CrossBtn = styled.button`
+    all: unset;
+    display: none;
 
-    100%{
-        width: 100%
+    @media (max-width: 960px) {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 20px;
     }
 `
+
 const Menu = styled.div`
-    display: ${props => (props.$isOpen ? 'block' : 'none')};
-    position: absolute;
+    padding-top: 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    position: fixed;
     z-index: 1;
-    background-color: rebeccapurple;
+    background-color: #f4f6f8;
     height: 100vh;
-    width: ${props => (props.$isOpen ? '100%' : '0')};
 
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.5s ease-out;
+    width: 100%;
+    overflow: hidden;
 
-    animation: 1s ${fullWidth};
+    top: 0;
+    left: 0;
+    transform: translateX(${props => (props.$isOpen ? '0' : '-100%')});
+    transition: transform 0.5s ease-out;
 `
 
 const MobileMenu = () => {
@@ -134,7 +142,17 @@ const MobileMenu = () => {
             >
                 <Icon width={24} height={24} name={'burgerMenu'} />
             </BurgerBtn>
-            <Menu $isOpen={isOpen}></Menu>
+            <Menu $isOpen={isOpen}>
+                <Logo src={AutoPic} />
+
+                <CrossBtn
+                    onClick={() => {
+                        setIsOpen(!isOpen)
+                    }}
+                >
+                    <Icon width={24} height={24} name={'crossMenu'} />
+                </CrossBtn>
+            </Menu>
         </>
     )
 }
