@@ -50,7 +50,11 @@ const NavigationPageItems = styled.ul`
     list-style-type: none;
 
     @media (max-width: 960px) {
-        display: none;
+        padding-top: 32px;
+
+        display: ${props => (props.$isShow ? 'flex' : 'none')};
+        flex-direction: column;
+        row-gap: 40px;
     }
 `
 
@@ -152,6 +156,16 @@ const MobileMenu = () => {
                 >
                     <Icon width={24} height={24} name={'crossMenu'} />
                 </CrossBtn>
+
+                <NavigationPageItems $isShow={true}>
+                    {navPageItems.map((item, index) => (
+                        <li>
+                            <a key={index} href={`#${item}`}>
+                                {item}
+                            </a>
+                        </li>
+                    ))}
+                </NavigationPageItems>
             </Menu>
         </>
     )
