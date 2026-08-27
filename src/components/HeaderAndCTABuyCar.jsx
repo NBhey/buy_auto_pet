@@ -166,12 +166,16 @@ const MobileMenu = () => {
                         </li>
                     ))}
                 </NavigationPageItems>
+                <div style={{ display: 'flex' }}>
+                    <Icon width={24} height={24} name="phone" color="#F50E30" />
+                    <a href="tel:+79279971242">7927997-12-42</a>
+                </div>
             </Menu>
         </>
     )
 }
 
-export default function HeaderAndBuyCar() {
+export default function HeaderAndCTABuyCar() {
     return (
         <Container $pt={28}>
             <Header>

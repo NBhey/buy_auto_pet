@@ -1,16 +1,8 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
-import styled from 'styled-components'
+import HeaderAndCTABuyCar from './components/HeaderAndCTABuyCar'
 
 function App() {
-    const Header = styled.header`
-        width: 100%;
-    `
-
-    return <> </>
+    return <HeaderAndCTABuyCar />
 }
 
 export default App
